@@ -404,6 +404,9 @@ class ChatTable:
 
                 await db.commit()
 
+                new_messages = (chat.get('history', {}) or {}).get('messages', {}) or {}
+                await self.reconcile_messages_by_chat_id(id, chat_item.user_id, new_messages)
+
                 return ChatModel.model_validate(chat_item)
         except Exception:
             return None
